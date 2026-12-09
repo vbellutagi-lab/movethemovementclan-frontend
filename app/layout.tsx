@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Footer } from "./_components/Footer";
 import { Header } from "./_components/Header";
+import { MetaPixel } from "./_components/MetaPixel";
 import { WhatsAppButton } from "./_components/WhatsAppButton";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <MetaPixel />
         <Header />
         {children}
         <Footer />
