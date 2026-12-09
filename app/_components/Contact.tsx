@@ -3,6 +3,7 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 import { client } from "../data/client";
+import { trackContact, trackLead } from "./MetaPixel";
 
 export function Contact() {
   const { contact, centre, plans } = client;
@@ -35,6 +36,7 @@ export function Contact() {
     e.preventDefault();
     const digits = centre.whatsapp.replace(/[^\d]/g, "");
     window.open(`https://wa.me/${digits}?text=${encodeURIComponent(noteBody)}`, "_blank", "noopener,noreferrer");
+    trackLead("Consultation form");
     setSent(true);
   }
 
@@ -43,6 +45,7 @@ export function Contact() {
     if (form && !form.reportValidity()) return;
     const subject = `Website enquiry — ${enquiryType}`;
     window.location.href = `mailto:${centre.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(noteBody)}`;
+    trackLead("Consultation form");
     setSent(true);
   }
 
@@ -70,7 +73,9 @@ export function Contact() {
             </span>
             <span>
               <Phone size={14} />
-              <a href={telHref}>{centre.phone}</a>
+              <a href={telHref} onClick={() => trackContact("call")}>
+                {centre.phone}
+              </a>
             </span>
             <span>
               <Mail size={14} />

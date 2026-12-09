@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { client } from "../data/client";
+import { CookieSettingsLink } from "./MetaPixel";
 import { FacebookIcon, InstagramIcon } from "./SocialIcons";
 
 export function Footer() {
@@ -83,6 +84,7 @@ export function Footer() {
               {t}
             </Link>
           ))}
+          <CookieSettingsLink className="linkBtn" />
         </div>
       </div>
       <div className="bottom">

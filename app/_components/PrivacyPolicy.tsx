@@ -1,6 +1,6 @@
 import { client } from "../data/client";
 
-const updated = "5 October 2026";
+const updated = "9 December 2026";
 
 export function PrivacyPolicy() {
   const { centre } = client;
@@ -66,6 +66,17 @@ export function PrivacyPolicy() {
             <strong>Staff and coaches</strong> have accounts with similar
             account details, plus the centres they work at.
           </p>
+          <p>
+            <strong>Advertising measurement.</strong> We use the Meta Pixel (by
+            Meta Platforms) to understand how people who see our ads on
+            Facebook and Instagram use this site, such as pages viewed and when
+            an enquiry is started. This helps us measure and improve our ads.
+            You can turn this off at any time by choosing &ldquo;Decline&rdquo;
+            in the cookie notice or using the &ldquo;Cookie settings&rdquo; link
+            in the footer. If you reach us through a form on Facebook or
+            Instagram, Meta shares the details you enter there (such as your
+            name and phone number) with us so we can contact you.
+          </p>
 
           <h3>3. How we use it</h3>
           <ul>
@@ -110,6 +121,20 @@ export function PrivacyPolicy() {
               </a>{" "}
               — our own reels embedded in the gallery. Loading them lets Instagram receive technical data about your visit.
             </li>
+            <li>
+              <strong>Meta (Facebook and Instagram)</strong> — the Meta Pixel,
+              used for ad measurement unless you decline cookies, and lead forms
+              on our Facebook and Instagram ads. Meta processes this data under
+              its own{" "}
+              <a
+                href="https://www.facebook.com/privacy/policy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Privacy Policy
+              </a>
+              .
+            </li>
           </ul>
           <p>
             We may also disclose information where required by law or to protect
@@ -121,9 +146,13 @@ export function PrivacyPolicy() {
 
           <h3>5. Cookies, security and retention</h3>
           <p>
-            The client platform uses a cookie to keep you signed in. This
-            website sets no marketing or tracking cookies; embedded third-party
-            content (maps, Instagram) may set their own once loaded.
+            The client platform uses a cookie to keep you signed in. We also
+            use Meta Pixel cookies for advertising measurement. You can decline
+            these in the cookie notice shown on your first visit, and change
+            your choice at any time using the &ldquo;Cookie settings&rdquo; link
+            in the footer. Embedded
+            third-party content (maps, Instagram) may set its own cookies once
+            loaded.
           </p>
           <p>
             To protect your information, we take reasonable precautions and

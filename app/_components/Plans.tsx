@@ -3,6 +3,7 @@
 import { Check } from "lucide-react";
 import { useState } from "react";
 import { client } from "../data/client";
+import { trackContact } from "./MetaPixel";
 
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 const TILT_MAX_DEG = 8;
@@ -97,6 +98,7 @@ export function Plans() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackContact("whatsapp")}
               >
                 Enquire now
               </a>
