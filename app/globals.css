@@ -179,6 +179,28 @@ a {
   justify-content: center;
 }
 
+/* ---------- cursor glow (home) ----------
+   Warm light under the mouse, as on the MoveX banner. Fixed overlay, screen-blended
+   so it only ever lightens; sits below the header (z 30). See CursorGlow.tsx. */
+.mvCursorGlow {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle 380px at var(--gx, -1000px) var(--gy, -1000px),
+    rgba(255, 170, 70, 0.14),
+    rgba(224, 181, 105, 0.05) 45%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out);
+}
+.mvCursorGlow[data-on] {
+  opacity: 1;
+}
+
 /* ---------- hero ----------
    Centred stack, driven by [data-phase] on .mvHero (see Hero.tsx):
    intro   → the MOVE lockup clip plays in place at the top, copy waits
@@ -417,6 +439,41 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .mvHero * {
     transition: none !important;
+  }
+}
+
+/* Desktop: small logo animation on the left; the copy stays centred on the page,
+   exactly as in the stacked layout. Three columns (logo | copy | spacer) with equal
+   side tracks keep the copy on the page's centre line. */
+@media (min-width: 901px) {
+  .mvHero {
+    --clip-w: min(400px, 30vw);
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 760px) 1fr;
+    align-items: center;
+    column-gap: var(--space-6);
+    min-height: clamp(480px, 62svh, 680px);
+    padding: var(--space-12) var(--space-8);
+  }
+  /* the clip's black sides are masked out; trim them from the layout box so the
+     small lockup fits its column */
+  .mvHero .heroStage {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    margin: 0 calc(var(--clip-w) * -0.3);
+  }
+  .mvHero .inner {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
+  }
+  .mvHero .heroGlow {
+    background: radial-gradient(
+      22% 40% at 16% 50%,
+      rgba(224, 181, 105, 0.12),
+      rgba(224, 181, 105, 0) 70%
+    );
   }
 }
 
@@ -1304,6 +1361,100 @@ a {
   font-size: 12.5px;
   color: var(--text-muted);
 }
+/* ---------- events ---------- */
+.eventCard {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: var(--space-8);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  margin-bottom: var(--space-5);
+  background: var(--surface-card);
+  transition:
+    transform 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out);
+}
+.eventCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--move-gold);
+  box-shadow: var(--glow-gold);
+}
+.eventMain {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.eventStatus {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--move-gold);
+  border: 1px solid var(--move-gold);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.eventCard h3 {
+  font: 400 clamp(24px, 2.6vw, 32px) / 1.1 var(--font-display);
+  margin: 4px 0 0;
+}
+.eventTag {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.eventSummary {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 560px;
+}
+.eventPillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.eventPillars span {
+  font-size: 12px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+}
+.eventAside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+.eventMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.eventMeta span {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.eventMeta svg {
+  color: var(--move-gold);
+  flex-shrink: 0;
+}
+@media (max-width: 760px) {
+  .eventCard {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
+
 .centreCard {
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);

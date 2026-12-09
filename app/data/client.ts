@@ -226,6 +226,27 @@ export const client = {
     ],
   },
 
+  // Fill in date / venue / format as they are confirmed; "TBA" values render as
+  // "Announced soon" on /events.
+  events: {
+    eyebrow: "Events",
+    title: "Happening at Move",
+    lead: "Challenges, open days and community sessions from the clan. Here's what's coming up.",
+    upcoming: [
+      {
+        slug: "movex",
+        name: "MoveX",
+        tagline: "Get ready for the challenge",
+        pillars: ["Strength", "Stamina", "Movement"],
+        status: "Happening soon",
+        date: "TBA",
+        venue: "TBA",
+        summary:
+          "A Movement Clan challenge built to test strength, stamina and movement in one event. Full details are on the way. Register your interest and we'll message you first.",
+      },
+    ],
+  },
+
   contact: {
     eyebrow: "Contact",
     title: "Come stand on the floor",
@@ -238,6 +259,7 @@ export const client = {
     clan: [
       "Our coaches",
       "Contact",
+      "Events",
       "Careers",
       "Client login",
       "Privacy policy",

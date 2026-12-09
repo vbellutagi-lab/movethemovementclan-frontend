@@ -10,6 +10,7 @@ export function Footer() {
   const clanLinks: Record<string, string> = {
     "Our coaches": "/#coaches",
     Contact: "/#contact",
+    Events: "/events",
     Careers: "/careers",
     "Client login": loginHref,
     "Privacy policy": "/privacy-policy",
