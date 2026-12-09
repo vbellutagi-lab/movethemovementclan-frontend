@@ -11,6 +11,7 @@ const NAV = [
   ["/#gallery", "Gallery"],
   ["/#pricing", "Plans"],
   ["/#contact", "Contact"],
+  ["/events", "Events"],
   ["/careers", "Careers"],
 ] as const;
 
